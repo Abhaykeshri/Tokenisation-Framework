@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ARDEWA | Basket B02 USA Edition · Cross-Border Tokenisation</title>
+  
+  <!-- Fuentes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  
+  <!-- AOS (Animate On Scroll) desde CDN -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Swiper CSS desde CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #080808;
+      --bg-secondary: #111111;
+      --border-color: #222222;
+      --accent: #22C55E;
+      --accent-hover: #16A34A;
+      --text-primary: #FFFFFF;
+      --text-secondary: #E8E8E8;
+      --text-tertiary: #888888;
+      --highlight-bg: rgba(34, 197, 94, 0.08);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Navegación lateral */
+    .nav-dots {
+      position: fixed;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .nav-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-color);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .nav-dot:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .nav-dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+      transform: scale(1.3);
+    }
+
+    .nav-label {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      border: 1px solid var(--border-color);
+    }
+
+    .nav-dot:hover .nav-label {
+      opacity: 1;
+    }
+
+    /* Contenedor principal */
+    .presentation {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 4rem;
+    }
+
+    /* Secciones */
+    .section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 0;
+      scroll-snap-align: start;
+      position: relative;
+    }
+
+    .section:first-child {
+      min-height: 90vh;
+      justify-content: flex-start;
+      padding-top: 2rem;
+    }
+
+    /* Tipografía */
+    h1, h2, .headline {
+      font-family: 'Bebas Neue', cursive;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 0.9;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: var(--text-primary);
+    }
+
+    .section-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-tertiary);
+      margin-bottom: 0.5rem;
+    }
+
+    .accent-line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin: 0.5rem 0 2rem 0;
+    }
+
+    .accent-line.center {
+      margin: 0.5rem auto 2rem auto;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      border-color: #333333;
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .card.accent-border {
+      border-left: 4px solid var(--accent);
+    }
+
+    /* Grids */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-4col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Labels y badges */
+    .token-label {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+      margin-bottom: 0.5rem;
+    }
+
+    .badge {
+      background: var(--highlight-bg);
+      color: var(--accent);
+      padding: 0.3rem 1rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      display: inline-block;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-outline {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    /* Números */
+    .big-number {
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      font-size: 2.5rem;
+      color: var(--accent);
+      background: var(--highlight-bg);
+      padding: 0.3rem 1rem;
+      border-radius: 12px;
+      display: inline-block;
+      margin: 0.5rem 0;
+      letter-spacing: -1px;
+    }
+
+    .stat-number {
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      font-size: 1.6rem;
+      color: var(--text-primary);
+    }
+
+    .green-highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .text-secondary {
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .text-tertiary {
+      color: var(--text-tertiary);
+      font-size: 0.9rem;
+    }
+
+    .text-sm {
+      font-size: 0.8rem;
+    }
+
+    /* Separadores */
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border-color);
+      margin: 2rem 0;
+    }
+
+    .divider-accent {
+      border-top: 1px solid rgba(34, 197, 94, 0.3);
+      margin: 1.5rem 0;
+    }
+
+    /* Tablas */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border-radius: 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    th {
+      text-align: left;
+      padding: 1rem 1.2rem;
+      border-bottom: 2px solid var(--border-color);
+      font-weight: 500;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.7rem;
+      background: rgba(17, 17, 17, 0.8);
+    }
+
+    td {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid #1a1a1a;
+      font-weight: 400;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.highlight-row {
+      background: var(--highlight-bg);
+    }
+
+    tr.total-row {
+      border-top: 2px solid var(--accent);
+      font-weight: 600;
+    }
+
+    /* Process steps */
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      padding: 0.5rem 0;
+    }
+
+    .step-num {
+      font-family: 'DM Mono', monospace;
+      color: var(--accent);
+      font-weight: 500;
+      min-width: 70px;
+      font-size: 0.85rem;
+    }
+
+    .step-desc {
+      color: var(--text-secondary);
+    }
+
+    /* CTA */
+    .cta-box {
+      background: var(--bg-secondary);
+      border-left: 4px solid var(--accent);
+      padding: 1.5rem 2rem;
+      border-radius: 0 16px 16px 0;
+      font-weight: 400;
+      margin: 1.5rem 0;
+    }
+
+    /* Listas */
+    .check-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .check-list li {
+      padding: 0.4rem 0;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .check-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    /* Animaciones */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .logo-text {
+      font-family: 'DM Mono', monospace;
+      color: var(--accent);
+      letter-spacing: 3px;
+      font-size: 0.9rem;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--accent);
+      z-index: 1001;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .presentation {
+        padding: 2rem 1.5rem;
+      }
+      .nav-dots {
+        right: 0.8rem;
+        gap: 0.8rem;
+      }
+      .nav-dot {
+        width: 8px;
+        height: 8px;
+      }
+      .grid-2col, .grid-3col, .grid-4col {
+        grid-template-columns: 1fr;
+      }
+      .section {
+        min-height: auto;
+        padding: 3rem 0;
+      }
+    }
+
+    /* Swiper personalizado */
+    .swiper-slide {
+      height: auto;
+    }
+
+    /* Tooltip */
+    .tooltip-trigger {
+      position: relative;
+      cursor: help;
+      border-bottom: 1px dotted var(--accent);
+    }
+
+    /* Glow effect */
+    .glow-text {
+      text-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress bar -->
+  <div class="progress-bar" id="progressBar"></div>
+
+  <!-- Navegación lateral -->
+  <nav class="nav-dots" id="navDots">
+    <div class="nav-dot active" data-section="0">
+      <span class="nav-label">Overview</span>
+    </div>
+    <div class="nav-dot" data-section="1">
+      <span class="nav-label">Architecture</span>
+    </div>
+    <div class="nav-dot" data-section="2">
+      <span class="nav-label">Assetium</span>
+    </div>
+    <div class="nav-dot" data-section="3">
+      <span class="nav-label">Process</span>
+    </div>
+    <div class="nav-dot" data-section="4">
+      <span class="nav-label">Economics</span>
+    </div>
+    <div class="nav-dot" data-section="5">
+      <span class="nav-label">Comparison</span>
+    </div>
+    <div class="nav-dot" data-section="6">
+      <span class="nav-label">Compliance</span>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="presentation">
+
+    <!-- SECCIÓN 0: HEADER / OVERVIEW -->
+    <section class="section" id="section0" data-section="0">
+      <div class="header-row" data-aos="fade-down" data-aos-duration="800">
+        <div>
+          <h1>ARDEWA</h1>
+          <p class="logo-text">REAL WORLD ASSETS</p>
+        </div>
+        <div style="text-align: right;">
+          <p class="token-label" style="margin:0;">BASKET B02 · USA EDITION</p>
+          <p class="text-tertiary" style="margin:0;">Cross-Border Tokenisation Framework</p>
+          <p class="text-tertiary" style="margin:0;">United States → Dubai · 2026</p>
+        </div>
+      </div>
+      <div class="accent-line"></div>
+
+      <div data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+        <p class="section-sub">THE OPPORTUNITY</p>
+        <h2>US REAL ESTATE <span class="green-highlight glow-text">$47T</span> MARKET</h2>
+        <p class="text-secondary" style="font-size: 1.2rem; max-width: 800px; margin-bottom: 2rem;">
+          Institutional-grade bridge between US property owners and global capital. 
+          Regulated, independently verified, Dubai-issued ARVA instrument.
+        </p>
+      </div>
+
+      <div class="grid-2col" style="margin-top: 1rem;">
+        <div class="card" data-aos="fade-right" data-aos-duration="800" data-aos-delay="300">
+          <p class="token-label">⚠️ THE PROBLEM</p>
+          <p class="text-secondary" style="font-size: 1.05rem;">
+            Selling loses asset permanently. Refinancing caps at 65–75% LTV. 
+            Private equity demands dilution. REITs require full transfer. 
+            No efficient channel to global institutional capital.
+          </p>
+        </div>
+        <div class="card accent-border" data-aos="fade-left" data-aos-duration="800" data-aos-delay="400">
+          <p class="token-label">✅ ARDEWA B02 USA EDITION</p>
+          <p class="text-secondary" style="font-size: 1.05rem;">
+            Equity tokenisation structure: contribute economic rights of residential 
+            or commercial property to a regulated cross-border vehicle 
+            <strong>without selling, without conventional debt, without losing beneficial ownership.</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="cta-box" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500" style="margin-top: 2rem;">
+        <p class="token-label">WHAT BASKET O1 ACTUALLY IS</p>
+        <p style="font-size: 1.1rem;">Debt tokenisation instrument — <span class="green-highlight">not a sale, not equity, not a fund.</span> 
+        The developer retains ownership of the project while accessing institutional capital against the verified economic rights of the asset.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: ARQUITECTURA LEGAL -->
+    <section class="section" id="section1" data-section="1">
+      <p class="section-sub" data-aos="fade-up">DOUBLE VEHICLE LEGAL ARCHITECTURE</p>
+      <h2 data-aos="fade-up" data-aos-delay="100">CROSS-BORDER <span class="green-highlight">STRUCTURE</span></h2>
+      <div class="accent-line" data-aos="fade-up" data-aos-delay="150"></div>
+
+      <div class="grid-2col" style="margin-top: 1rem;">
+        <div class="card" data-aos="fade-right" data-aos-duration="800">
+          <p class="badge" style="margin-bottom: 1rem;">LAYER 1 · UNITED STATES</p>
+          <p class="token-label">Title remains in US Land Registry</p>
+          <p class="text-secondary" style="margin: 1rem 0;">
+            US Property Owner → Delaware LLC or State LLC → 
+            <strong>Revenue Assignment Agreement</strong> registered under state law → 
+            UCC-1 Financing Statement filed.
+          </p>
+          <div class="divider-accent"></div>
+          <p class="text-tertiary text-sm">
+            FIRPTA minimised · Portfolio Interest Exemption available · 
+            Independent US legal opinion required
+          </p>
+        </div>
+
+        <div class="card" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+          <p class="badge" style="margin-bottom: 1rem;">LAYER 2 · DUBAI, UAE</p>
+          <p class="token-label">DIFC Prescribed Company (PCR 2024)</p>
+          <p class="text-secondary" style="margin: 1rem 0;">
+            DIFC PC holds economic rights via Revenue Assignment → 
+            <strong>VARA Regulated Issuer</strong> mints ARVA tokens on XRP Ledger → 
+            Regulated Custodian + Regulated Distributors.
+          </p>
+          <div class="divider-accent"></div>
+          <p class="text-tertiary text-sm">
+            Qualifying Purpose: Structured Financing · GP/LP structure · 
+            ADCB Dubai banking
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-3col" style="margin-top: 2rem;" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+        <div class="card">
+          <p class="token-label">Option A</p>
+          <p class="stat-number">Delaware LLC</p>
+          <p class="text-tertiary">Revenue Assignment + UCC-1. Recommended for pools under USD 50M. Minimised FIRPTA exposure.</p>
+        </div>
+        <div class="card">
+          <p class="token-label">Option B</p>
+          <p class="stat-number">Delaware Statutory Trust</p>
+          <p class="text-tertiary">IRS recognised for like-kind exchanges. Multiple owners consolidation. Greater tax planning flexibility.</p>
+        </div>
+        <div class="card">
+          <p class="token-label">Option C</p>
+          <p class="stat-number">Series LLC</p>
+          <p class="text-tertiary">Multiple property-owning cells under single master LLC. Limits cross-liability between properties.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: ASSETIUM VERIFICATION -->
+    <section class="section" id="section2" data-section="2">
+      <p class="section-sub" data-aos="fade-up">THE VERIFICATION LAYER</p>
+      <h2 data-aos="fade-up" data-aos-delay="100">ASSETIUM <span class="green-highlight">PROTOCOL</span></h2>
+      <div class="accent-line" data-aos="fade-up" data-aos-delay="150"></div>
+      
+      <p class="text-secondary" style="font-size: 1.1rem; margin-bottom: 2rem;" data-aos="fade-up" data-aos-delay="200">
+        No token is issued until Assetium independently verifies every property. 
+        Trust Score and NAV published immutably on <span class="green-highlight">XRP Ledger</span>.
+      </p>
+
+      <div class="grid-3col" style="margin-bottom: 2rem;">
+        <div class="card" data-aos="fade-up" data-aos-delay="250">
+          <p class="badge" style="margin-bottom: 0.8rem;">STAGE 1</p>
+          <p class="stat-number" style="margin-bottom: 0.5rem;">Satellite + Docs</p>
+          <p class="text-tertiary">MKGT satellite imagery (UAE Space Agency licensed). Cross-reference with county assessor records, MLS data, title search. <strong>72–96 hours.</strong></p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="350">
+          <p class="badge" style="margin-bottom: 0.8rem;">STAGE 2</p>
+          <p class="stat-number" style="margin-bottom: 0.5rem;">LiDAR Inspection</p>
+          <p class="text-tertiary">Full interior LiDAR point cloud. Exact floor area, structural condition, finish quality. Geo-Sentinel engine. <strong>Independent of owner data.</strong></p>
+        </div>
+        <div class="card" data-aos="fade-up" data-aos-delay="450">
+          <p class="badge" style="margin-bottom: 0.8rem;">STAGE 3</p>
+          <p class="stat-number" style="margin-bottom: 0.5rem;">Digital Twin</p>
+          <p class="text-tertiary">Trust Score (0–100) + verified NAV published on XRP Ledger. <strong>Immutable.</strong> Basis for Whitepaper and VARA submission.</p>
+        </div>
+      </div>
+
+      <div class="card accent-border" data-aos="fade-up" data-aos-delay="550">
+        <p class="token-label">🔒 VARA COMPLIANCE AUDIT</p>
+        <div class="grid-2col" style="margin-top: 0.8rem;">
+          <p class="text-secondary">✓ <strong>RICS-accredited surveyor</strong> certifies LiDAR methodology and NAV calculation</p>
+          <p class="text-secondary">✓ <strong>Big 4 firm</strong> (Deloitte, PwC, KPMG, or EY) six-monthly audit of data chain from physical inspection to XRP Ledger</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: 15-STEP PROCESS -->
+    <section class="section" id="section3" data-section="3">
+      <p class="section-sub" data-aos="fade-up">ISSUANCE PROCESS</p>
+      <h2 data-aos="fade-up" data-aos-delay="100">15 STEPS TO <span class="green-highlight">LIQUIDITY</span></h2>
+      <div class="accent-line" data-aos="fade-up" data-aos-delay="150"></div>
+
+      <div class="cta-box" data-aos="fade-up" data-aos-delay="200">
+        <p class="token-label">🔑 BASE PRINCIPLE</p>
+        <p class="text-secondary">Originator pays <span class="green-highlight">USD 5,000</span> at contract signing. 
+        <strong>No other payment until Regulated Distributor confirms pre-approval.</strong> 
+        If declined, process stops. Total exposure: USD 5,000.</p>
+      </div>
+
+      <div class="grid-2col" style="margin-top: 1.5rem;">
+        <div data-aos="fade-up" data-aos-delay="250">
+          <div class="process-step"><span class="step-num">STEP 1</span><span class="step-desc">Contract Execution – USD 5,000 onboarding. 48h eligibility review.</span></div>
+          <div class="process-step"><span class="step-num">STEP 2</span><span class="step-desc">Assetium Satellite + Documentary Pre-Review.</span></div>
+          <div class="process-step"><span class="step-num">STEP 3</span><span class="step-desc"><strong class="green-highlight">GATE:</strong> Distributor Pre-Approval. Process stops here if declined.</span></div>
+          <div class="process-step"><span class="step-num">STEP 4</span><span class="step-desc">Assetium Full Physical LiDAR Verification – USD 30,000.</span></div>
+          <div class="process-step"><span class="step-num">STEP 5</span><span class="step-desc">US Legal Structure: FIRPTA opinion, Revenue Assignment, UCC-1.</span></div>
+          <div class="process-step"><span class="step-num">STEP 6</span><span class="step-desc">Dubai DIFC PC constitution + Cross-border legal opinion.</span></div>
+          <div class="process-step"><span class="step-num">STEP 7</span><span class="step-desc">RICS Methodology Certification + Big 4 First Audit.</span></div>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="350">
+          <div class="process-step"><span class="step-num">STEP 8</span><span class="step-desc">Regulated Issuer + Custodian Agreements signed.</span></div>
+          <div class="process-step"><span class="step-num">STEP 9</span><span class="step-desc">ARDEWA delivers Whitepaper Draft + Tokenomics (Veltrika).</span></div>
+          <div class="process-step"><span class="step-num">STEP 10</span><span class="step-desc">Smart Contract Development + Security Audit.</span></div>
+          <div class="process-step"><span class="step-num">STEP 11</span><span class="step-desc">VARA Submission – 4 to 8 weeks approval process.</span></div>
+          <div class="process-step"><span class="step-num">STEP 12</span><span class="step-desc">Token Minting on XRP Ledger post-VARA approval.</span></div>
+          <div class="process-step"><span class="step-num">STEP 13</span><span class="step-desc">Institutional Distribution – Immediate liquidity activation.</span></div>
+          <div class="process-step"><span class="step-num">STEP 14</span><span class="step-desc">OTC Settlement T+1 – Waterfall distribution to owners.</span></div>
+          <div class="process-step"><span class="step-num">STEP 15</span><span class="step-desc">Dashboard Active – Day 15 monthly auto-distributions begin.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: ECONOMICS -->
+    <section class="section" id="section4" data-section="4">
+      <p class="section-sub" data-aos="fade-up">ECONOMICS</p>
+      <h2 data-aos="fade-up" data-aos-delay="100">BASKET CREATOR <span class="green-highlight">INCOME MODEL</span></h2>
+      <div class="accent-line" data-aos="fade-up" data-aos-delay="150"></div>
+
+      <div class="grid-3col" style="margin-bottom: 2rem;" data-aos="fade-up" data-aos-delay="200">
+        <div class="card">
+          <p class="token-label">Income Stream 1</p>
+          <p class="stat-number">Origination Fee</p>
+          <p class="text-secondary">2%–5% of Assetium-verified NAV per property. Direct commercial agreement with owners.</p>
+          <p class="big-number" style="font-size: 1.8rem; margin-top: 0.8rem;">USD 300k</p>
+          <p class="text-tertiary text-sm">on USD 10M pool at 3%</p>
+        </div>
+        <div class="card">
+          <p class="token-label">Income Stream 2</p>
+          <p class="stat-number">Admin Fee</p>
+          <p class="text-secondary">8%–12% of gross monthly rents. Deducted before token holder distributions.</p>
+          <p class="big-number" style="font-size: 1.8rem; margin-top: 0.8rem;">USD 60k/yr</p>
+          <p class="text-tertiary text-sm">on USD 10M pool at 6% yield, 10% fee</p>
+        </div>
+        <div class="card">
+          <p class="token-label">Income Stream 3</p>
+          <p class="stat-number">Trading Fee Share</p>
+          <p class="text-secondary">Perpetual share of secondary market transaction fees. Grows with pool AUM.</p>
+          <p class="big-number" style="font-size: 1.8rem; margin-top: 0.8rem;">Perpetual</p>
+          <p class="text-tertiary text-sm">cumulative across multiple baskets</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" data-aos="fade-up" data-aos-delay="300">
+        <table>
+          <thead>
+            <tr><th>Source</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Origination fee (direct from owners)</td><td class="green-highlight">USD 300,000</td><td>—</td><td>—</td></tr>
+            <tr><td>Property administration fee</td><td>USD 60,000</td><td>USD 60,000</td><td>USD 60,000</td></tr>
+            <tr><td>Trading fee share</td><td>USD 300</td><td>USD 300</td><td>USD 300</td></tr>
+            <tr class="total-row"><td><strong>Total</strong></td><td><strong>USD 360,300</strong></td><td><strong>USD 60,300</strong></td><td><strong>USD 60,300</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-tertiary" style="margin-top: 0.5rem;" data-aos="fade-up" data-aos-delay="350">
+        Accumulated 3 years: <span class="green-highlight" style="font-size: 1.2rem;">USD 480,900</span>
+      </p>
+
+      <div class="card accent-border" style="margin-top: 2rem;" data-aos="fade-up" data-aos-delay="400">
+        <p class="token-label">💰 NET CAPITAL TO OWNERS · USD 10M POOL, 70% TOKENS SOLD</p>
+        <div class="grid-2col" style="margin-top: 1rem;">
+          <div>
+            <p class="text-secondary">Gross capital raised: <span class="green-highlight">USD 7,000,000</span></p>
+            <p class="text-tertiary">− ARDEWA Structuring (3%): USD 300,000</p>
+            <p class="text-tertiary">− ARDEWA Tech Fee Y1 (0.75%): USD 75,000</p>
+            <p class="text-tertiary">− Regulated Issuer fee (0.75%): USD 75,000</p>
+            <p class="text-tertiary">− Custodian integration + Y1: USD 47,500</p>
+          </div>
+          <div>
+            <p class="text-secondary"><strong>Net capital Day 1:</strong></p>
+            <span class="big-number">≈ USD 6,502,500</span>
+            <p class="text-secondary" style="margin-top: 0.8rem;">+ Retained tokens (30%): <span class="green-highlight">USD 3,000,000</span></p>
+            <p class="text-secondary"><strong>Total Day 1 value:</strong> <span class="green-highlight">≈ USD 9,502,500</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: COMPARISON -->
+    <section class="section" id="section5" data-section="5">
+      <p class="section-sub" data-aos="fade-up">HEAD-TO-HEAD</p>
+      <h2 data-aos="fade-up" data-aos-delay="100">WITH ARDEWA <span class="green-highlight">VS</span> WITHOUT</h2>
+      <div class="accent-line" data-aos="fade-up" data-aos-delay="150"></div>
+      
+      <p class="text-tertiary" data-aos="fade-up" data-aos-delay="180">
+        USD 1,000,000 residential property · 70% tokens sold · 30% retained
+      </p>
+
+      <div class="table-wrap" data-aos="fade-up" data-aos-delay="250">
+        <table>
+          <thead>
+            <tr><th>Metric</th><th>Conventional Sale</th><th class="green-highlight">ARDEWA B02 USA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Exit price</td><td>USD 920,000 (market −8%)</td><td class="green-highlight">USD 1,000,000 (verified NAV)</td></tr>
+            <tr><td>Transaction costs</td><td>− USD 55,000</td><td>− USD 47,000 (proportional)</td></tr>
+            <tr><td>Capital gains tax event</td><td>Yes – USD 100k–200k</td><td class="green-highlight">No disposal of title</td></tr>
+            <tr><td>Net capital received Day 1</td><td>≈ USD 650,000</td><td class="green-highlight">≈ USD 653,000</td></tr>
+            <tr><td>Retained asset value</td><td>USD 0 (permanently lost)</td><td class="green-highlight">USD 300,000 in tokens</td></tr>
+            <tr><td>Future rents (3 years, 30% retained)</td><td>USD 0</td><td class="green-highlight">≈ USD 54,000</td></tr>
+            <tr><td>Time to capital</td><td>60–120 days</td><td class="green-highlight">T+1 from issuance</td></tr>
+            <tr class="total-row"><td><strong>Total real value at 3 years</strong></td><td><strong>≈ USD 650,000</strong></td><td class="green-highlight"><strong>≈ USD 1,007,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card accent-border" style="margin-top: 2rem;" data-aos="fade-up" data-aos-delay="350">
+        <p class="token-label">📈 ANNUAL TECHNOLOGY FEE · ARDEWA (0.75% OF POOL NAV)</p>
+        <div class="grid-4col" style="margin-top: 1rem;">
+          <div><p class="text-tertiary text-sm">Year 1</p><p class="stat-number" style="font-size: 1.2rem;">USD 75,000</p><p class="text-tertiary text-sm">USD 10.0M NAV</p></div>
+          <div><p class="text-tertiary text-sm">Year 2</p><p class="stat-number" style="font-size: 1.2rem;">USD 78,750</p><p class="text-tertiary text-sm">+5% appreciation</p></div>
+          <div><p class="text-tertiary text-sm">Year 3</p><p class="stat-number" style="font-size: 1.2rem;">USD 82,688</p><p class="text-tertiary text-sm">+5% appreciation</p></div>
+          <div><p class="text-tertiary text-sm">Year 5</p><p class="stat-number" style="font-size: 1.2rem;">USD 91,163</p><p class="text-tertiary text-sm">Compounding</p></div>
+        </div>
+        <p class="text-tertiary text-sm" style="margin-top: 0.8rem;">Fee grows organically with NAV – ARDEWA's incentive aligned with Originator's asset growth.</p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 6: REGULATORY + ELIGIBILITY + GUARANTEES -->
+    <section class="section" id="section6" data-section="6">
+      <p class="section-sub" data-aos="fade-up">REFERENCE</p>
+      <h2 data-aos="fade-up" data-aos-delay="100">COMPLIANCE & <span class="green-highlight">GUARANTEES</span></h2>
+      <div class="accent-line" data-aos="fade-up" data-aos-delay="150"></div>
+
+      <div class="grid-2col" style="margin-bottom: 2rem;">
+        <div class="card" data-aos="fade-right" data-aos-delay="200">
+          <p class="token-label">⚖️ KEY REGULATORY DISCLOSURES (VARA)</p>
+          <p class="text-secondary" style="margin-top: 0.8rem;"><strong class="green-highlight">FIRPTA Risk:</strong> Revenue Assignment structured as contractual income right, not USRPI transfer. FIRPTA opinion letter from US counsel appended to Whitepaper.</p>
+          <p class="text-secondary" style="margin-top: 0.6rem;"><strong class="green-highlight">Withholding Tax:</strong> Portfolio Interest Exemption (0%) applies if tokens structured as debt and investors are non-US persons without ≥10% ownership.</p>
+          <p class="text-secondary" style="margin-top: 0.6rem;"><strong class="green-highlight">Enforceability:</strong> UCC-1 perfected security interest. Dual legal opinion (US + Dubai) confirms cross-border enforceability.</p>
+        </div>
+        <div class="card" data-aos="fade-left" data-aos-delay="300">
+          <p class="token-label">📋 ELIGIBILITY REQUIREMENTS</p>
+          <p class="text-secondary" style="margin-top: 0.8rem;">• Min 5 properties, USD 10M aggregate AUM</p>
+          <p class="text-secondary">• Assetium Trust Score ≥ 65 per property</p>
+          <p class="text-secondary">• Continental US, Hawaii, Alaska</p>
+          <p class="text-secondary">• Clear title, no IRS tax liens</p>
+          <p class="text-secondary">• Max 30% pool AUM under personal use</p>
+          <p class="text-secondary" style="margin-top: 0.6rem;">• Basket Creator: qualified GP, clean regulatory record, AML/CFT compliance</p>
+        </div>
+      </div>
+
+      <div class="card accent-border" data-aos="fade-up" data-aos-delay="400">
+        <p class="token-label">🛡️ THE GUARANTEES</p>
+        <div class="grid-2col" style="margin-top: 1rem;">
+          <ul class="check-list">
+            <li>Maximum Originator exposure before Distributor confirmation: USD 5,000</li>
+            <li>Assetium Trust Score and NAV are independent and immutable on XRP Ledger</li>
+            <li>Revenue Assignment registered under US state law with UCC-1 – public record</li>
+          </ul>
+          <ul class="check-list">
+            <li>Smart Contract executes Day 15 distributions without human intervention</li>
+            <li>Structure independent of ARDEWA continuity – DIFC PC, immutable Smart Contracts</li>
+            <li>ARDEWA does not hold, manage, or control any investor funds at any point</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cta-box" style="margin-top: 2.5rem;" data-aos="fade-up" data-aos-delay="500">
+        <p class="token-label">NEXT STEPS</p>
+        <p class="text-secondary" style="font-size: 1.05rem;">
+          <strong>1.</strong> Send pool data to ARDEWA → <span class="green-highlight">48h eligibility review at no cost</span><br>
+          <strong>2.</strong> 60-min working session: exact numbers, complete cost structure, timeline<br>
+          <strong>3.</strong> Sign Master Agreement + ASB-B02 USA · USD 5,000 · Assetium begins satellite review<br>
+          <strong>4.</strong> Regulated Distributor responds within 5 business days
+        </p>
+        <p class="text-tertiary text-sm" style="margin-top: 1rem;">
+          ARDEWA CAPITAL INFRASTRUCTURE · ardewa.com · info@ardewa.com · Dubai, UAE
+        </p>
+      </div>
+
+      <p class="text-tertiary text-sm" style="margin-top: 3rem; text-align: center; opacity: 0.6;" data-aos="fade-up">
+        Confidential. This document is a technical and legal proposal. It does not constitute an offer of securities. 
+        ARVA tokens are regulated financial instruments issued under VARA Rulebook 2.0 by the Regulated Issuer. 
+        Assets independently verified by Assetium with RICS-certified methodology and Big 4 audit.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <!-- AOS (Animate On Scroll) -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      
+      // Inicializar AOS
+      AOS.init({
+        duration: 800,
+        easing: 'ease-out-cubic',
+        once: false,
+        mirror: true,
+        offset: 100,
+      });
+
+      // --- Progress Bar ---
+      const progressBar = document.getElementById('progressBar');
+      
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+        if (progressBar) {
+          progressBar.style.width = scrollPercent + '%';
+        }
+      });
+
+      // --- Navegación lateral (dots) ---
+      const sections = document.querySelectorAll('.section');
+      const navDots = document.querySelectorAll('.nav-dot');
+      
+      function updateActiveDot() {
+        let currentSectionIndex = 0;
+        const scrollPosition = window.scrollY + window.innerHeight / 3;
+        
+        sections.forEach((section, index) => {
+          const sectionTop = section.offsetTop;
+          const sectionBottom = sectionTop + section.offsetHeight;
+          
+          if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+            currentSectionIndex = index;
+          }
+        });
+        
+        // También considerar el final del documento
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100) {
+          currentSectionIndex = sections.length - 1;
+        }
+        
+        navDots.forEach((dot, index) => {
+          if (index === currentSectionIndex) {
+            dot.classList.add('active');
+          } else {
+            dot.classList.remove('active');
+          }
+        });
+      }
+      
+      // Click en dots para navegar
+      navDots.forEach(dot => {
+        dot.addEventListener('click', function() {
+          const sectionIndex = this.getAttribute('data-section');
+          const targetSection = document.getElementById('section' + sectionIndex);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+      
+      window.addEventListener('scroll', updateActiveDot);
+      updateActiveDot(); // inicial
+
+      // --- Animación fade-up para elementos sin AOS (fallback) ---
+      const fadeElements = document.querySelectorAll('.fade-up');
+      
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -50px 0px'
+      });
+      
+      fadeElements.forEach(el => fadeObserver.observe(el));
+
+      // --- Smooth scroll para todos los anchors internos ---
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // --- Efecto hover en cards para mejorar interactividad ---
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.borderColor = '#333333';
+        });
+        card.addEventListener('mouseleave', function() {
+          this.style.borderColor = '#222222';
+        });
+      });
+
+      console.log('ARDEWA Basket B02 USA Edition · Presentation ready');
+      console.log('Navigate using scroll or side dots · Progress bar active');
+    });
+  </script>
+</body>
+</html>
